@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+<rect width="640" height="300" fill="#F6F2E9"/>
+<g font-family="'PingFang SC','Songti SC',serif" fill="#1D1B16">
+  <text x="40" y="50" font-size="20" font-weight="600">夜间模式的三组颜色</text>
+  <text x="40" y="76" font-size="12" fill="#6B6558">暖灰而不是纯黑，字不发颤</text>
+</g>
+<g>
+  <rect x="40" y="104" width="170" height="130" rx="6" fill="#14130F"/>
+  <text x="60" y="150" font-size="14" fill="#EDE7D8" font-family="'PingFang SC',sans-serif">正文 #EDE7D8</text>
+  <text x="60" y="176" font-size="11" fill="#A9A192" font-family="'PingFang SC',sans-serif">次要 #A9A192</text>
+  <text x="60" y="212" font-size="10" fill="#7E776A" font-family="'SF Mono',Menlo,monospace">background #14130F</text>
+  <rect x="235" y="104" width="170" height="130" rx="6" fill="#1B1A15"/>
+  <text x="255" y="150" font-size="14" fill="#EDE7D8" font-family="'PingFang SC',sans-serif">卡片 #1B1A15</text>
+  <text x="255" y="176" font-size="11" fill="#A9A192" font-family="'PingFang SC',sans-serif">边框 12% 白</text>
+  <rect x="430" y="104" width="170" height="130" rx="6" fill="#F6F2E9"/>
+  <text x="450" y="150" font-size="14" fill="#1D1B16" font-family="'PingFang SC',sans-serif">日间 #F6F2E9</text>
+  <text x="450" y="176" font-size="11" fill="#6B6558" font-family="'PingFang SC',sans-serif">正文 #1D1B16</text>
+  <rect x="450" y="196" width="26" height="14" fill="#9E3B2C"/>
+  <text x="484" y="207" font-size="10" fill="#6B6558" font-family="'SF Mono',Menlo,monospace">accent</text>
+</g>
+</svg>

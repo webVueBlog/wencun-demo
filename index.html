@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>存档笔记 文存</title>
+<meta name="description" content="存档笔记 公众号文章存档：2024-04-02 至 2026-11-18，共 12 篇。">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{
+  --paper:#F6F2E9;
+  --surface:#FBF8F1;
+  --ink:#1D1B16;
+  --ink-2:#6B6558;
+  --ink-3:#8E8778;
+  --line:#E3DCCB;
+  --line-strong:#CFC6B2;
+  --accent:#9E3B2C;
+  --accent-soft:#F2E2DA;
+  --chip:#EDE7D9;
+  --code-bg:#EFE9DC;
+  --shadow:0 1px 2px rgba(29,27,22,.05);
+  --font-serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei","Segoe UI",sans-serif;
+  --font-mono:"SF Mono","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --max:1120px;
+  --read:708px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+html[data-theme="dark"]{
+  --paper:#14130F;
+  --surface:#1B1A15;
+  --ink:#EDE7D8;
+  --ink-2:#A9A192;
+  --ink-3:#7E776A;
+  --line:rgba(237,231,216,.12);
+  --line-strong:rgba(237,231,216,.24);
+  --accent:#D37157;
+  --accent-soft:#3A241D;
+  --chip:#24221A;
+  --code-bg:#201E17;
+  --shadow:0 1px 2px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:var(--accent-soft);color:var(--ink)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+img{max-width:100%}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:4px;text-decoration:none}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* ---------- top bar ---------- */
+.top{
+  position:sticky;top:0;z-index:50;
+  background:var(--paper);
+  background:color-mix(in srgb,var(--paper) 90%,transparent);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.top-inner{
+  max-width:var(--max);margin:0 auto;padding:0 24px;height:64px;
+  display:flex;align-items:center;gap:30px;
+}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+.seal{
+  flex:none;width:30px;height:30px;background:var(--accent);color:var(--surface);
+  font-family:var(--font-serif);font-size:17px;line-height:1;
+  display:grid;place-items:center;border-radius:3px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-text strong{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.brand-text small{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase;margin-top:2px}
+.nav{display:flex;align-items:center;gap:24px;font-size:14px}
+.nav a{color:var(--ink-2);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent;transition:color .18s var(--ease)}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.tools{margin-left:auto;display:flex;align-items:center;gap:10px}
+.search{position:relative;display:block}
+.search input{
+  width:236px;height:36px;padding:0 40px 0 34px;
+  background:var(--surface);border:1px solid var(--line);border-radius:6px;
+  font:inherit;font-size:13.5px;color:var(--ink);
+  transition:border-color .18s var(--ease),width .25s var(--ease);
+}
+.search input::placeholder{color:var(--ink-3)}
+.search input:focus{border-color:var(--line-strong);outline:none}
+.search .icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--ink-3);display:flex}
+.search kbd{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3);
+  border:1px solid var(--line);border-radius:3px;padding:1px 5px;background:var(--paper);
+}
+.icon-btn{
+  width:36px;height:36px;display:grid;place-items:center;
+  background:transparent;border:1px solid var(--line);border-radius:6px;
+  color:var(--ink-2);cursor:pointer;transition:border-color .18s var(--ease),color .18s var(--ease);
+}
+.icon-btn:hover{border-color:var(--line-strong);color:var(--ink)}
+.icon-btn svg{width:17px;height:17px}
+html[data-theme="light"] .icon-moon{display:block}
+html[data-theme="light"] .icon-sun{display:none}
+html[data-theme="dark"] .icon-moon{display:none}
+html[data-theme="dark"] .icon-sun{display:block}
+
+/* ---------- shell ---------- */
+main{min-height:62vh}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* ---------- hero ---------- */
+.hero{padding:78px 24px 44px;max-width:var(--max);margin:0 auto}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.7fr);gap:72px;align-items:end}
+.eyebrow{
+  margin:0;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--line-strong)}
+.masthead{
+  margin:20px 0 0;font-family:var(--font-serif);font-weight:600;
+  font-size:clamp(42px,6vw,74px);line-height:1.06;letter-spacing:-.02em;
+  overflow-wrap:anywhere;
+}
+.masthead-suffix{
+  font-size:.3em;font-weight:400;color:var(--ink-3);
+  letter-spacing:.18em;margin-left:.5em;vertical-align:baseline;
+  font-family:var(--font-serif);
+}
+.lede{
+  margin:24px 0 0;max-width:47ch;font-size:16.5px;line-height:1.85;color:var(--ink-2);
+}
+.hero-meta{
+  margin:28px 0 0;font-family:var(--font-mono);font-size:12px;
+  color:var(--ink-3);letter-spacing:.02em;
+}
+.hero-meta b{color:var(--ink-2);font-weight:500}
+.record{
+  border:1px solid var(--line);border-radius:8px;background:var(--surface);
+  padding:22px 24px 18px;box-shadow:var(--shadow);
+}
+.record-top{display:flex;align-items:center;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase}
+.record-dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.record dl{margin:14px 0 0}
+.record dl > div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+.record dt{font-size:12.5px;color:var(--ink-2)}
+.record dd{margin:0;font-family:var(--font-mono);font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.record-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.record-foot a{font-size:13px;color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+.record-foot a:hover{border-bottom-color:var(--accent)}
+.random{
+  display:inline-flex;align-items:center;gap:6px;
+  background:none;border:0;padding:2px 0;cursor:pointer;
+  font-size:12.5px;color:var(--ink-2);
+}
+.random:hover{color:var(--ink)}
+.random svg{width:13px;height:13px}
+
+/* ---------- timeline ---------- */
+.timeline{padding:30px 24px 96px;max-width:var(--max);margin:0 auto}
+.section-head{display:flex;align-items:baseline;gap:18px;padding-bottom:14px;border-bottom:1px solid var(--line-strong)}
+.section-head h2{margin:0;font-family:var(--font-serif);font-weight:600;font-size:26px;letter-spacing:-.01em}
+.section-head .count{margin:0;font-family:var(--font-mono);font-size:12px;color:var(--ink-3)}
+.filters{display:flex;flex-wrap:wrap;gap:2px 4px;margin:16px 0 6px}
+.filters a{
+  padding:5px 9px;font-size:13px;color:var(--ink-2);text-decoration:none;
+  border-bottom:1px solid transparent;transition:color .15s var(--ease);
+}
+.filters a .n{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3);margin-left:3px}
+.filters a:hover{color:var(--ink)}
+.filters a[aria-current="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.year-block{margin-top:38px}
+.year-head{
+  position:sticky;top:64px;z-index:5;
+  display:flex;align-items:baseline;gap:14px;
+  padding:12px 0 10px;background:var(--paper);
+  border-bottom:1px solid var(--line-strong);
+}
+.year-num{margin:0;font-family:var(--font-serif);font-weight:600;font-size:34px;line-height:1;letter-spacing:-.02em}
+.year-count{font-family:var(--font-mono);font-size:11px;color:var(--ink-3)}
+.year-note{margin-left:auto;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3)}
+.entry{
+  display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:22px;
+  padding:18px 10px;margin:0 -10px;border-bottom:1px solid var(--line);
+  text-decoration:none;color:inherit;border-radius:4px;
+  transition:background .18s var(--ease);
+}
+.entry:hover{background:var(--surface)}
+.entry-date{font-family:var(--font-mono);font-size:12px;color:var(--ink-3);padding-top:5px;font-variant-numeric:tabular-nums}
+.entry-title{margin:0;font-family:var(--font-serif);font-weight:600;font-size:20.5px;line-height:1.42;letter-spacing:-.008em;transition:color .15s var(--ease)}
+.entry:hover .entry-title{color:var(--accent)}
+.entry-excerpt{
+  margin:7px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-2);
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+}
+.entry-tags{display:flex;flex-wrap:wrap;gap:6px;align-content:start;justify-content:flex-end;max-width:260px;padding-top:4px}
+.chip{
+  display:inline-block;padding:3px 8px;border-radius:3px;background:var(--chip);
+  font-size:11.5px;line-height:1.5;color:var(--ink-2);white-space:nowrap;
+}
+.chip-mono{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.02em}
+.empty{padding:64px 0;text-align:left}
+.empty h2{margin:0;font-family:var(--font-serif);font-weight:600;font-size:22px}
+.empty p{margin:10px 0 0;font-size:14px;color:var(--ink-2);max-width:46ch}
+
+/* ---------- article ---------- */
+.article{max-width:var(--max);margin:0 auto;padding:0 24px}
+.read-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:70;pointer-events:none}
+.read-progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .08s linear}
+.crumbs{display:flex;align-items:center;gap:8px;padding:26px 0 0;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);flex-wrap:wrap}
+.crumbs a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid transparent}
+.crumbs a:hover{border-bottom-color:var(--line-strong)}
+.crumbs .sep{color:var(--line-strong)}
+.crumbs .cur{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52ch}
+.art-head{padding:24px 0 30px;border-bottom:1px solid var(--line)}
+.kicker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--font-mono);font-size:12px;color:var(--ink-3)}
+.kicker a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-strong)}
+.kicker a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.kicker .dou{color:var(--line-strong)}
+.art-head h1{
+  margin:16px 0 0;font-family:var(--font-serif);font-weight:600;
+  font-size:clamp(31px,4.4vw,50px);line-height:1.24;letter-spacing:-.015em;
+  overflow-wrap:anywhere;
+}
+.art-meta{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin-top:20px;font-size:13px;color:var(--ink-2)}
+.art-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong)}
+.src-link{display:inline-flex;align-items:center;gap:4px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:1px}
+.src-link:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.src-link svg{width:12px;height:12px}
+.ghost-btn{
+  display:inline-flex;align-items:center;gap:6px;background:transparent;
+  border:1px solid var(--line);border-radius:5px;padding:5px 10px;
+  font-size:12px;color:var(--ink-2);cursor:pointer;
+  transition:border-color .18s var(--ease),color .18s var(--ease);
+}
+.ghost-btn:hover{border-color:var(--line-strong);color:var(--ink)}
+.ghost-btn svg{width:13px;height:13px}
+.toc-mobile{display:none;margin:26px 0 0;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.toc-mobile summary{padding:12px 16px;cursor:pointer;font-size:13px;color:var(--ink-2);list-style:none}
+.toc-mobile summary::-webkit-details-marker{display:none}
+.toc-mobile summary::after{content:" +";font-family:var(--font-mono);color:var(--ink-3)}
+.toc-mobile[open] summary::after{content:" −"}
+.toc-mobile .mlist{padding:0 16px 14px;border-top:1px solid var(--line)}
+.toc-mobile .mlist a{display:block;padding:7px 0;font-size:13px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+.toc-mobile .mlist a:last-child{border-bottom:0}
+.toc-mobile .lvl3{padding-left:16px;font-size:12.5px;color:var(--ink-3)}
+.art-grid{display:grid;grid-template-columns:minmax(0,var(--read)) 216px;gap:64px;justify-content:space-between;padding:40px 0 0}
+.prose{font-family:var(--font-serif);font-size:17.5px;line-height:1.95;color:var(--ink);letter-spacing:.002em;min-width:0}
+.prose p{margin:0 0 1.15em}
+.prose p:empty{display:none}
+.prose > :first-child{margin-top:0}
+.prose h1,.prose h2,.prose h3,.prose h4{
+  font-family:var(--font-serif);font-weight:600;letter-spacing:-.01em;
+  scroll-margin-top:92px;
+}
+.prose h1{font-size:26px;line-height:1.45;margin:2.1em 0 .8em}
+.prose h2{font-size:24px;line-height:1.5;margin:2.1em 0 .85em}
+.prose h3{font-size:19.5px;line-height:1.55;margin:1.9em 0 .7em}
+.prose h4{font-size:17.5px;margin:1.7em 0 .6em}
+.prose img{max-width:100%;height:auto;border-radius:3px;cursor:zoom-in}
+.prose p:has(> img:only-child) img, .prose p > img:only-child{display:block;margin:1.7em auto;border:1px solid var(--line)}
+.prose a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-strong);text-decoration-thickness:1px;text-underline-offset:3px}
+.prose a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+.prose strong{font-weight:600}
+.prose blockquote{margin:1.6em 0;padding:2px 0 2px 18px;border-left:2px solid var(--line-strong);color:var(--ink-2)}
+.prose blockquote p:last-child{margin-bottom:0}
+.prose ul,.prose ol{margin:0 0 1.2em;padding-left:1.45em}
+.prose li+li{margin-top:.38em}
+.prose li > p{margin-bottom:.5em}
+.prose hr{border:0;border-top:1px solid var(--line);margin:2.4em 0}
+.prose code{font-family:var(--font-mono);font-size:.84em;background:var(--code-bg);padding:.16em .36em;border-radius:3px}
+.prose pre{margin:1.6em 0;padding:16px 18px;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;overflow:auto;line-height:1.72}
+.prose pre code{background:none;padding:0;font-size:13px}
+.prose table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:1.7em 0;font-family:var(--font-sans);font-size:13.5px;line-height:1.6}
+.prose th,.prose td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+.prose th{background:var(--surface);font-weight:600;white-space:nowrap}
+.prose figure{margin:1.7em 0}
+.prose figcaption{margin-top:8px;font-family:var(--font-sans);font-size:12.5px;color:var(--ink-2);text-align:center}
+.prose video{max-width:100%;border:1px solid var(--line);border-radius:4px}
+.prose mark{background:var(--accent-soft);color:inherit;padding:0 .1em}
+.prose .wechat-note{font-family:var(--font-sans);font-size:13px;color:var(--ink-2)}
+
+.toc{position:relative}
+.toc-inner{position:sticky;top:96px;max-height:calc(100vh - 130px);overflow:auto}
+.toc-title{margin:0 0 12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc li{margin:0}
+.toc a{display:block;margin-left:-1px;padding:5px 0 5px 14px;border-left:2px solid transparent;font-size:13px;line-height:1.55;color:var(--ink-2);text-decoration:none}
+.toc a:hover{color:var(--ink)}
+.toc a.active{border-left-color:var(--accent);color:var(--ink)}
+.toc .lvl3 a{padding-left:26px;font-size:12.5px;color:var(--ink-3)}
+
+.media-sec{max-width:var(--read);margin-top:54px;border-top:1px solid var(--line);padding-top:26px}
+.media-sec h2{margin:0 0 18px;font-family:var(--font-serif);font-weight:600;font-size:20px}
+.media-card{margin:0 0 14px;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.media-card figcaption{margin-bottom:10px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.02em}
+.media-card audio{width:100%;height:40px}
+.media-card video{width:100%;border-radius:3px}
+.media-ext{display:flex;gap:16px;align-items:center}
+.media-ext img{width:132px;height:74px;object-fit:cover;border:1px solid var(--line);border-radius:3px;flex:none}
+.media-ext strong{font-size:13.5px;font-weight:600}
+.media-ext p{margin:5px 0 8px;font-size:12.5px;color:var(--ink-2)}
+.media-ext a{font-size:12.5px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-strong)}
+
+.art-foot{max-width:var(--read);margin-top:56px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-3);line-height:1.8}
+.art-foot a{color:var(--ink-2)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;max-width:var(--read)}
+.pager a{display:block;padding:18px 20px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:inherit;transition:border-color .18s var(--ease),background .18s var(--ease)}
+.pager a:hover{border-color:var(--line-strong);background:var(--surface)}
+.pager .plabel{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase}
+.pager .ptitle{margin-top:7px;font-family:var(--font-serif);font-size:16.5px;line-height:1.5}
+.pager a.next{text-align:right}
+.pager .blank{visibility:hidden}
+.archive-card{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;
+  max-width:var(--read);margin-top:44px;padding:20px 0;
+  border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);
+}
+.arc-item dt{margin:0;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase}
+.arc-item dd{margin:7px 0 0;font-size:12.5px;color:var(--ink-2);overflow-wrap:anywhere}
+.arc-item dd.mono{font-family:var(--font-mono);font-size:12px}
+
+/* ---------- pages ---------- */
+.page-head{max-width:var(--max);margin:0 auto;padding:60px 24px 26px;border-bottom:1px solid var(--line-strong)}
+.page-head h1{margin:16px 0 0;font-family:var(--font-serif);font-weight:600;font-size:clamp(30px,4.2vw,46px);line-height:1.2;letter-spacing:-.015em}
+.page-head .sub{margin:12px 0 0;font-size:14px;color:var(--ink-2)}
+.page-body{max-width:var(--max);margin:0 auto;padding:10px 24px 96px}
+.res-item{display:block;padding:18px 10px;margin:0 -10px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;border-radius:4px;transition:background .18s var(--ease)}
+.res-item:hover{background:var(--surface)}
+.res-item h3{margin:0;font-family:var(--font-serif);font-weight:600;font-size:19px;line-height:1.5}
+.res-item p{margin:6px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
+.res-item .rdate{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);margin-bottom:5px}
+.res-item mark{background:var(--accent-soft);color:inherit;padding:0 .08em}
+.coll-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:26px}
+.coll-card{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 18px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:inherit;background:var(--surface);transition:border-color .18s var(--ease)}
+.coll-card:hover{border-color:var(--line-strong)}
+.coll-card .cname{font-family:var(--font-serif);font-size:16.5px}
+.coll-card .cnum{font-family:var(--font-mono);font-size:12px;color:var(--ink-3)}
+.about{max-width:var(--read);padding-top:34px;font-size:15px;line-height:1.9;color:var(--ink-2)}
+.about h2{margin:38px 0 12px;font-family:var(--font-serif);font-weight:600;font-size:21px;color:var(--ink)}
+.about p{margin:0 0 1em}
+.about ul{padding-left:1.4em;margin:0 0 1em}
+.about li{margin-bottom:.5em}
+.about .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:24px 0}
+.about .fact{background:var(--surface);padding:16px 18px}
+.about .fact dt{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.about .fact dd{margin:6px 0 0;font-family:var(--font-mono);font-size:14px;color:var(--ink)}
+.about a{color:var(--ink);text-decoration-color:var(--line-strong);text-underline-offset:3px}
+
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);margin-top:72px;padding:28px 24px 42px;color:var(--ink-3);font-size:12px}
+.foot-inner{max-width:var(--max);margin:0 auto;display:flex;justify-content:space-between;gap:18px 32px;flex-wrap:wrap;line-height:1.8}
+.foot-inner p{margin:0}
+.foot a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid transparent}
+.foot a:hover{border-bottom-color:var(--line-strong)}
+.foot .fgap{display:inline-block;width:14px}
+.foot .mono{font-size:11px}
+
+/* ---------- lightbox / toast ---------- */
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(18,17,13,.94);display:grid;place-items:center;padding:44px}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:100%;max-height:calc(100vh - 96px);width:auto;height:auto;border-radius:3px;box-shadow:0 8px 40px rgba(0,0,0,.35)}
+.lightbox :focus-visible{outline-color:#F6F2E9}
+.lightbox .lb-close{position:absolute;top:18px;right:18px;width:44px;height:44px;display:grid;place-items:center;background:transparent;border:1px solid rgba(255,255,255,.28);border-radius:50%;color:#F6F2E9;cursor:pointer}
+.lightbox .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;background:transparent;border:1px solid rgba(255,255,255,.28);border-radius:50%;color:#F6F2E9;cursor:pointer}
+.lightbox .lb-nav[data-dir="prev"]{left:18px}
+.lightbox .lb-nav[data-dir="next"]{right:18px}
+.lightbox .lb-count{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-family:var(--font-mono);font-size:11px;color:rgba(246,242,233,.72)}
+.lightbox button:hover{border-color:rgba(255,255,255,.6)}
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,10px);
+  background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:5px;
+  font-size:13px;opacity:0;pointer-events:none;transition:opacity .22s var(--ease),transform .22s var(--ease);z-index:120;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1100px){
+  .art-grid{grid-template-columns:minmax(0,1fr)}
+  .toc{display:none}
+  .toc-mobile{display:block}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:36px}
+  .record{max-width:520px}
+}
+@media (max-width:900px){
+  .nav{display:none}
+  .top-inner{gap:16px}
+  .search input{width:200px}
+}
+@media (max-width:760px){
+  .top-inner{height:auto;padding:10px 16px 12px;flex-wrap:wrap;gap:10px 14px}
+  .brand-text strong{max-width:46vw}
+  .tools{margin-left:0;order:3;flex:1 0 100%;gap:8px}
+  .search{flex:1;min-width:0}
+  .search input{width:100%}
+  .search kbd{display:none}
+  .hero{padding:48px 20px 30px}
+  .timeline{padding:22px 20px 72px}
+  .article{padding:0 20px}
+  .foot{padding:24px 20px 34px}
+  .page-head{padding:40px 20px 22px}
+  .page-body{padding:8px 20px 72px}
+  .entry{grid-template-columns:1fr;gap:6px;padding:16px 8px}
+  .entry-date{padding-top:0}
+  .entry-tags{justify-content:flex-start;margin-top:4px;max-width:none}
+  .entry-excerpt{-webkit-line-clamp:2}
+  .year-head{top:104px}
+  .masthead{font-size:clamp(36px,10vw,52px)}
+  .art-head h1{font-size:clamp(27px,7.6vw,36px)}
+  .art-meta .archived{display:none}
+  .lightbox{padding:20px}
+  .prose{font-size:16.5px;line-height:1.92}
+  .pager{grid-template-columns:1fr}
+  .archive-card{grid-template-columns:1fr 1fr;gap:16px}
+  .about .facts{grid-template-columns:1fr}
+  .record{padding:18px 18px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
+@media print{
+  .top,.foot,.read-progress,.pager,.media-sec,.archive-card,.crumbs,.ghost-btn{display:none}
+  body{background:#fff;color:#000}
+  .art-head{border:0}
+  .prose{font-size:12pt;line-height:1.8}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#/" aria-label="回到时间线">
+      <span class="seal" aria-hidden="true">存</span>
+      <span class="brand-text">
+        <strong id="brand-name">存档笔记 文存</strong>
+        <small>WeChat Archive</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#/" data-nav="home">时间线</a>
+      <a href="#/collections" data-nav="collections">合集</a>
+      <a href="#/about" data-nav="about">关于</a>
+    </nav>
+    <div class="tools">
+      <form class="search" role="search" id="search-form">
+        <label class="sr-only" for="q">搜索文章</label>
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.4-3.4"/></svg>
+        </span>
+        <input id="q" name="q" type="search" placeholder="搜索标题或正文" autocomplete="off" spellcheck="false">
+        <kbd aria-hidden="true">/</kbd>
+      </form>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换夜间模式" title="切换夜间模式">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 13.2A8.4 8.4 0 1 1 10.8 3.6a6.9 6.9 0 0 0 9.6 9.6z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <p id="foot-left">文章版权归原作者及原公众号所有，本站仅作个人阅读存档。</p>
+    <p class="mono" id="foot-right"></p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看图片">
+  <button class="lb-close" id="lb-close" type="button" aria-label="关闭">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <button class="lb-nav" data-dir="prev" type="button" aria-label="上一张">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <img id="lb-img" alt="">
+  <button class="lb-nav" data-dir="next" type="button" aria-label="下一张">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <span class="lb-count" id="lb-count"></span>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="site-data" type="application/json">{"site":{"account":"存档笔记","title":"存档笔记 文存","generated":"2026-12-01","count":12,"first_date":"2024-04-02","last_date":"2026-11-18","years":[{"year":"2026","count":5},{"year":"2025","count":4},{"year":"2024","count":3}],"collections":[{"name":"方法","count":6},{"name":"工具","count":4},{"name":"年度小结","count":1},{"name":"排版","count":1}],"images":2,"media":1,"chars":2295,"demo":true},"articles":[{"id":"20261118-e0b827","title":"先把东西存下来，再谈整理","date":"2026-11-18","published":"2026-11-18 09:30:00","url":"","account":"存档笔记","collections":["方法"],"excerpt":"我们总想先把分类想清楚，再开始收东西。归档这件事恰好相反：先让它存在，再慢慢长出自己的结构。 我的第一份存档只有一个按日期命名的文件夹。三个月后，才开始按年份分组；半年后，才出现「方法」和「年度小结」。结构不是设计出来的，是翻出来的。 所以现在，看到值得留下的文章，先存正文、图片…","chars":227,"minutes":1,"images":[],"media":[],"toc":[],"html":"<p>我们总想先把分类想清楚，再开始收东西。归档这件事恰好相反：先让它存在，再慢慢长出自己的结构。<\/p>\n<p>我的第一份存档只有一个按日期命名的文件夹。三个月后，才开始按年份分组；半年后，才出现「方法」和「年度小结」。结构不是设计出来的，是翻出来的。<\/p>\n<p>所以现在，看到值得留下的文章，先存正文、图片和链接，哪怕命名很丑。第二天再回来改。归档的第一原则是不要丢，第二原则才是好看。<\/p>\n<p>这篇算是这个号的开头。以后会在这里记一些和存档有关的小事：怎么抓、怎么排版、怎么在三年后还能找到。<\/p>","text":"我们总想先把分类想清楚，再开始收东西。归档这件事恰好相反：先让它存在，再慢慢长出自己的结构。 我的第一份存档只有一个按日期命名的文件夹。三个月后，才开始按年份分组；半年后，才出现「方法」和「年度小结」。结构不是设计出来的，是翻出来的。 所以现在，看到值得留下的文章，先存正文、图片和链接，哪怕命名很丑。第二天再回来改。归档的第一原则是不要丢，第二原则才是好看。 这篇算是这个号的开头。以后会在这里记一些和存档有关的小事：怎么抓、怎么排版、怎么在三年后还能找到。"},{"id":"20261002-afb695","title":"一次断点续传的调试记录","date":"2026-10-02","published":"2026-10-02 09:30:00","url":"","account":"存档笔记","collections":["方法"],"excerpt":"上周抓一个两百多篇的号，跑到一半断网。重新运行时，脚本从头开始——不是因为它没有状态文件，而是状态文件写在了错误的层级。 排查花了一个下午。最后发现：每篇文章的状态记在 manifest.json 里，但「本批完成」的标记是在进程退出时统一写入的。进程被 kill 时，前面的成功…","chars":271,"minutes":1,"images":[],"media":[],"toc":[],"html":"<p>上周抓一个两百多篇的号，跑到一半断网。重新运行时，脚本从头开始——不是因为它没有状态文件，而是状态文件写在了错误的层级。<\/p>\n<p>排查花了一个下午。最后发现：每篇文章的状态记在 <code>manifest.json<\/code> 里，但「本批完成」的标记是在进程退出时统一写入的。进程被 kill 时，前面的成功记录还在内存里。<\/p>\n<p>修法很朴素：每完成一篇，就原子地写一次 manifest。成本是几百次小文件写入，换来的是随时可以按 Ctrl-C。<\/p>\n<p>后来我又加了一条：启动时校验 manifest 里的条目与磁盘目录是否对得上，对不上的重抓。断点续传不是「记住位置」，而是「能从任何位置重新开始」。<\/p>","text":"上周抓一个两百多篇的号，跑到一半断网。重新运行时，脚本从头开始——不是因为它没有状态文件，而是状态文件写在了错误的层级。 排查花了一个下午。最后发现：每篇文章的状态记在 manifest.json 里，但「本批完成」的标记是在进程退出时统一写入的。进程被 kill 时，前面的成功记录还在内存里。 修法很朴素：每完成一篇，就原子地写一次 manifest。成本是几百次小文件写入，换来的是随时可以按 Ctrl-C。 后来我又加了一条：启动时校验 manifest 里的条目与磁盘目录是否对得上，对不上的重抓。断点续传不是「记住位置」，而是「能从任何位置重新开始」。"},{"id":"20260821-941df2","title":"图片归档的几个坑","date":"2026-08-21","published":"2026-08-21 09:30:00","url":"","account":"存档笔记","collections":["方法"],"excerpt":"微信正文里的图片有三种地址： data-src 、 src ，以及 background-image 。只处理第一种，会漏掉封面图和部分表情；只处理第二种，会拿到占位图。 第二坑是格式。同一张图可能返回 webp、jpeg 或 gif，扩展名不可信，要按 Content-Type…","chars":230,"minutes":1,"images":["img_001.svg"],"media":[],"toc":[],"html":"<p>微信正文里的图片有三种地址：<code>data-src<\/code>、<code>src<\/code>，以及 <code>background-image<\/code>。只处理第一种，会漏掉封面图和部分表情；只处理第二种，会拿到占位图。<\/p>\n<p>第二坑是格式。同一张图可能返回 webp、jpeg 或 gif，扩展名不可信，要按 <code>Content-Type<\/code> 落盘。<\/p>\n<p>第三坑是去重。同一篇文章里，同一张图被引用多次很常见。按 URL 哈希去重，能把体积压掉一半。<\/p>\n<p><img alt=\"三种图片地址示意\" src=\"assets/20260821-941df2/images/img_001.svg\"/><\/p>\n<p>左边是三种常见的写法，右边是落到本地之后的统一形态。归档时不必保留原始 DOM，只要保证打开 md 时图片还在。<\/p>","text":"微信正文里的图片有三种地址： data-src 、 src ，以及 background-image 。只处理第一种，会漏掉封面图和部分表情；只处理第二种，会拿到占位图。 第二坑是格式。同一张图可能返回 webp、jpeg 或 gif，扩展名不可信，要按 Content-Type 落盘。 第三坑是去重。同一篇文章里，同一张图被引用多次很常见。按 URL 哈希去重，能把体积压掉一半。 左边是三种常见的写法，右边是落到本地之后的统一形态。归档时不必保留原始 DOM，只要保证打开 md 时图片还在。"},{"id":"20260609-a354ac","title":"搜索：从分词到高亮","date":"2026-06-09","published":"2026-06-09 09:30:00","url":"","account":"存档笔记","collections":["方法"],"excerpt":"一个两百篇的存档，全文不到两兆，用不上搜索引擎。把正文压成纯文本，前端 indexOf 就够快。 不做分词 中文没有空格，按空格分词会把整句当成一个词。我的做法是：不做分词，直接子串匹配；标题命中加权，正文命中计数。输入「归档」能找到「归档」「已归档」「归档于」。 高亮之前先转义…","chars":269,"minutes":1,"images":[],"media":[],"toc":[{"id":"_1","name":"不做分词","level":2},{"id":"_2","name":"高亮之前先转义","level":2},{"id":"_3","name":"排序","level":2}],"html":"<p>一个两百篇的存档，全文不到两兆，用不上搜索引擎。把正文压成纯文本，前端 <code>indexOf<\/code> 就够快。<\/p>\n<h2 id=\"_1\">不做分词<\/h2>\n<p>中文没有空格，按空格分词会把整句当成一个词。我的做法是：不做分词，直接子串匹配；标题命中加权，正文命中计数。输入「归档」能找到「归档」「已归档」「归档于」。<\/p>\n<h2 id=\"_2\">高亮之前先转义<\/h2>\n<p>先对原文做 HTML 转义，再对转义后的文本做匹配，否则 <code>&amp;<\/code> 和 <code>&lt;<\/code> 会打乱标签。高亮结果用 <code>&lt;mark&gt;<\/code> 包起来，样式交给 CSS。<\/p>\n<h2 id=\"_3\">排序<\/h2>\n<p>结果按命中分数排序，分数相同按日期倒序。再加一条：只展示前 100 条。足够用了。<\/p>\n<p>这套搜索没有索引，也没有模糊匹配，但在这个体量下，它比任何方案都省心。<\/p>","text":"一个两百篇的存档，全文不到两兆，用不上搜索引擎。把正文压成纯文本，前端 indexOf 就够快。 不做分词 中文没有空格，按空格分词会把整句当成一个词。我的做法是：不做分词，直接子串匹配；标题命中加权，正文命中计数。输入「归档」能找到「归档」「已归档」「归档于」。 高亮之前先转义 先对原文做 HTML 转义，再对转义后的文本做匹配，否则 & 和 < 会打乱标签。高亮结果用 <mark> 包起来，样式交给 CSS。 排序 结果按命中分数排序，分数相同按日期倒序。再加一条：只展示前 100 条。足够用了。 这套搜索没有索引，也没有模糊匹配，但在这个体量下，它比任何方案都省心。"},{"id":"20260314-0ae147","title":"夜间模式的对比度笔记","date":"2026-03-14","published":"2026-03-14 09:30:00","url":"","account":"存档笔记","collections":["排版"],"excerpt":"夜间模式不是把白色换成黑色。纯黑背景配纯白文字，长时间阅读会让字发颤。 我最后用的是一组暖灰：背景 #14130F ，正文 #EDE7D8 ，次要文字 #A9A192 。对比度都在 4.5:1 以上，但不像手电筒。 还有一个细节：暗色下边框要改成半透明白，而不是更深的黑。否则结构…","chars":159,"minutes":1,"images":["img_002.svg"],"media":[],"toc":[],"html":"<p>夜间模式不是把白色换成黑色。纯黑背景配纯白文字，长时间阅读会让字发颤。<\/p>\n<p>我最后用的是一组暖灰：背景 <code>#14130F<\/code>，正文 <code>#EDE7D8<\/code>，次要文字 <code>#A9A192<\/code>。对比度都在 4.5:1 以上，但不像手电筒。<\/p>\n<p><img alt=\"夜间模式的几组对比\" src=\"assets/20260314-0ae147/images/img_002.svg\"/><\/p>\n<p>还有一个细节：暗色下边框要改成半透明白，而不是更深的黑。否则结构感会消失。图片不需要反色，但要降低一点亮度，避免夜里刺眼。<\/p>","text":"夜间模式不是把白色换成黑色。纯黑背景配纯白文字，长时间阅读会让字发颤。 我最后用的是一组暖灰：背景 #14130F ，正文 #EDE7D8 ，次要文字 #A9A192 。对比度都在 4.5:1 以上，但不像手电筒。 还有一个细节：暗色下边框要改成半透明白，而不是更深的黑。否则结构感会消失。图片不需要反色，但要降低一点亮度，避免夜里刺眼。"},{"id":"20251230-9b745c","title":"年度归档小结","date":"2025-12-30","published":"2025-12-30 09:30:00","url":"","account":"存档笔记","collections":["年度小结"],"excerpt":"今年只做了三件事：把两个常读的号完整存下来，把图片从外链改成落盘，把阅读页从长列表改成一篇一篇地翻。 最大的变化是「会再看」。以前存完就忘，现在会从去年同一天翻起。存档的价值不在存量，在被重新打开的次数。 明年想做的：音频转写、把摘录单独存一份、以及在手机上也能顺畅地读完一篇长文…","chars":139,"minutes":1,"images":[],"media":[],"toc":[],"html":"<p>今年只做了三件事：把两个常读的号完整存下来，把图片从外链改成落盘，把阅读页从长列表改成一篇一篇地翻。<\/p>\n<p>最大的变化是「会再看」。以前存完就忘，现在会从去年同一天翻起。存档的价值不在存量，在被重新打开的次数。<\/p>\n<p>明年想做的：音频转写、把摘录单独存一份、以及在手机上也能顺畅地读完一篇长文。<\/p>","text":"今年只做了三件事：把两个常读的号完整存下来，把图片从外链改成落盘，把阅读页从长列表改成一篇一篇地翻。 最大的变化是「会再看」。以前存完就忘，现在会从去年同一天翻起。存档的价值不在存量，在被重新打开的次数。 明年想做的：音频转写、把摘录单独存一份、以及在手机上也能顺畅地读完一篇长文。"},{"id":"20250907-de3968","title":"在终端里读微信","date":"2025-09-07","published":"2025-09-07 09:30:00","url":"","account":"存档笔记","collections":["工具"],"excerpt":"微信文章其实是干净的 HTML，正文在一个 id 为 js_content 的容器里。去掉脚本和样式，剩下的东西非常适合转成 Markdown。 我写了一个小脚本：输入链接，输出一个文件夹，里面是 md、images、media 和 raw.html。raw.html 留着，是为…","chars":188,"minutes":1,"images":[],"media":[],"toc":[],"html":"<p>微信文章其实是干净的 HTML，正文在一个 id 为 <code>js_content<\/code> 的容器里。去掉脚本和样式，剩下的东西非常适合转成 Markdown。<\/p>\n<p>我写了一个小脚本：输入链接，输出一个文件夹，里面是 md、images、media 和 raw.html。raw.html 留着，是为了以后能重新解析。<\/p>\n<p>终端里读的好处是可以 grep。坏处是图片要另开窗口。所以最后还是做了这个网页：同一份数据，两种读法。<\/p>","text":"微信文章其实是干净的 HTML，正文在一个 id 为 js_content 的容器里。去掉脚本和样式，剩下的东西非常适合转成 Markdown。 我写了一个小脚本：输入链接，输出一个文件夹，里面是 md、images、media 和 raw.html。raw.html 留着，是为了以后能重新解析。 终端里读的好处是可以 grep。坏处是图片要另开窗口。所以最后还是做了这个网页：同一份数据，两种读法。"},{"id":"20250516-a33ffe","title":"静态站点的三次搬家","date":"2025-05-16","published":"2025-05-16 09:30:00","url":"","account":"存档笔记","collections":["工具"],"excerpt":"第一次放在一台月付的云主机上，第二次搬到对象存储，第三次回到 GitHub Pages。每次搬家都只改了一个地方：资源路径。 教训是：从第一天起就用相对路径。不要写死域名，不要把绝对路径带进正文。搬家时才发现，正文里的 http:// 比代码里的多得多。 还有 .nojekyll…","chars":156,"minutes":1,"images":[],"media":[],"toc":[],"html":"<p>第一次放在一台月付的云主机上，第二次搬到对象存储，第三次回到 GitHub Pages。每次搬家都只改了一个地方：资源路径。<\/p>\n<p>教训是：从第一天起就用相对路径。不要写死域名，不要把绝对路径带进正文。搬家时才发现，正文里的 <code>http://<\/code> 比代码里的多得多。<\/p>\n<p>还有 <code>.nojekyll<\/code>。忘了它，以下划线开头的目录会消失，排查半天。<\/p>","text":"第一次放在一台月付的云主机上，第二次搬到对象存储，第三次回到 GitHub Pages。每次搬家都只改了一个地方：资源路径。 教训是：从第一天起就用相对路径。不要写死域名，不要把绝对路径带进正文。搬家时才发现，正文里的 http:// 比代码里的多得多。 还有 .nojekyll 。忘了它，以下划线开头的目录会消失，排查半天。"},{"id":"20250211-1667af","title":"为什么我还在用 RSS","date":"2025-02-11","published":"2025-02-11 09:30:00","url":"","account":"存档笔记","collections":["工具"],"excerpt":"RSS 的好处不是「没有推荐」，而是「有边界」。打开阅读器，今天该读的东西就那么多，读完就没了。 公众号没有 RSS，但有存档。存档本质上是一个离线的、只读的订阅源：更新时间由抓取决定，但阅读顺序由你决定。 我把存档站当成阅读器：按时间线翻，按合集看，按关键词搜。没有红点，也没有…","chars":143,"minutes":1,"images":[],"media":[],"toc":[],"html":"<p>RSS 的好处不是「没有推荐」，而是「有边界」。打开阅读器，今天该读的东西就那么多，读完就没了。<\/p>\n<p>公众号没有 RSS，但有存档。存档本质上是一个离线的、只读的订阅源：更新时间由抓取决定，但阅读顺序由你决定。<\/p>\n<p>我把存档站当成阅读器：按时间线翻，按合集看，按关键词搜。没有红点，也没有「猜你喜欢」。<\/p>","text":"RSS 的好处不是「没有推荐」，而是「有边界」。打开阅读器，今天该读的东西就那么多，读完就没了。 公众号没有 RSS，但有存档。存档本质上是一个离线的、只读的订阅源：更新时间由抓取决定，但阅读顺序由你决定。 我把存档站当成阅读器：按时间线翻，按合集看，按关键词搜。没有红点，也没有「猜你喜欢」。"},{"id":"20241103-2765da","title":"把阅读存档做成可以翻阅的地方","date":"2024-11-03","published":"2024-11-03 09:30:00","url":"","account":"存档笔记","collections":["方法"],"excerpt":"存档如果只是一堆 Markdown，很难被再次打开。人需要一个入口：时间线、标题、一句话摘要。 所以我给它做了三件事：一条按年份分章的时间线；一个能全文检索的搜索框；一篇一篇可以连续翻的阅读页。 这三件事都不新，但它们让「存下来」变成了「会再看」。 翻页的时候，最好能顺便看到上一…","chars":172,"minutes":1,"images":[],"media":[],"toc":[],"html":"<p>存档如果只是一堆 Markdown，很难被再次打开。人需要一个入口：时间线、标题、一句话摘要。<\/p>\n<p>所以我给它做了三件事：一条按年份分章的时间线；一个能全文检索的搜索框；一篇一篇可以连续翻的阅读页。<\/p>\n<p>这三件事都不新，但它们让「存下来」变成了「会再看」。<\/p>\n<p>翻页的时候，最好能顺便看到上一篇和下一篇的标题。不是为了读得更快，而是为了知道自己在一条什么样的线上。<\/p>","text":"存档如果只是一堆 Markdown，很难被再次打开。人需要一个入口：时间线、标题、一句话摘要。 所以我给它做了三件事：一条按年份分章的时间线；一个能全文检索的搜索框；一篇一篇可以连续翻的阅读页。 这三件事都不新，但它们让「存下来」变成了「会再看」。 翻页的时候，最好能顺便看到上一篇和下一篇的标题。不是为了读得更快，而是为了知道自己在一条什么样的线上。"},{"id":"20240819-ed88d0","title":"音频、视频与转写","date":"2024-08-19","published":"2024-08-19 09:30:00","url":"","account":"存档笔记","collections":["工具"],"excerpt":"微信文章里的音频有两种：公众号语音和插入的音乐。前者可以从 voice/getvoice 接口拿到 mp3，后者多半是外链。 视频更麻烦：原生视频有有效期，视频号和腾讯视频只给一个引用。原生视频要第一时间下载，外链只能留档说明。 转写暂时没做。音频存档先保证能听，文字以后再说。 …","chars":162,"minutes":1,"images":[],"media":[{"file":"media/audio_1.wav","label":"audio_1.wav","cover":null,"kind":"audio"}],"toc":[],"html":"<p>微信文章里的音频有两种：公众号语音和插入的音乐。前者可以从 <code>voice/getvoice<\/code> 接口拿到 mp3，后者多半是外链。<\/p>\n<p>视频更麻烦：原生视频有有效期，视频号和腾讯视频只给一个引用。原生视频要第一时间下载，外链只能留档说明。<\/p>\n<p>转写暂时没做。音频存档先保证能听，文字以后再说。<\/p>\n<p>（下面这段音频是演示用的合成音，用来展示播放器的样子。）<\/p>","text":"微信文章里的音频有两种：公众号语音和插入的音乐。前者可以从 voice/getvoice 接口拿到 mp3，后者多半是外链。 视频更麻烦：原生视频有有效期，视频号和腾讯视频只给一个引用。原生视频要第一时间下载，外链只能留档说明。 转写暂时没做。音频存档先保证能听，文字以后再说。 （下面这段音频是演示用的合成音，用来展示播放器的样子。）"},{"id":"20240402-a1e0a8","title":"从一份 manifest 说起","date":"2024-04-02","published":"2024-04-02 09:30:00","url":"","account":"存档笔记","collections":["方法"],"excerpt":"每个号一个 manifest.json ，记录每篇文章的状态： ok 、 failed 、 captcha 、 ignored 、 needs_user_url 。 状态不是为了好看，是为了让下一次运行知道从哪里继续。失败的要重试，验证码的要等，需要用户链接的要列出来。 最后，m…","chars":179,"minutes":1,"images":[],"media":[],"toc":[],"html":"<p>每个号一个 <code>manifest.json<\/code>，记录每篇文章的状态：<code>ok<\/code>、<code>failed<\/code>、<code>captcha<\/code>、<code>ignored<\/code>、<code>needs_user_url<\/code>。<\/p>\n<p>状态不是为了好看，是为了让下一次运行知道从哪里继续。失败的要重试，验证码的要等，需要用户链接的要列出来。<\/p>\n<p>最后，manifest 也是一份诚实报告：告诉你有多少篇没有拿到，为什么。归档工具最不该做的，就是假装一切都成功了。<\/p>","text":"每个号一个 manifest.json ，记录每篇文章的状态： ok 、 failed 、 captcha 、 ignored 、 needs_user_url 。 状态不是为了好看，是为了让下一次运行知道从哪里继续。失败的要重试，验证码的要等，需要用户链接的要列出来。 最后，manifest 也是一份诚实报告：告诉你有多少篇没有拿到，为什么。归档工具最不该做的，就是假装一切都成功了。"}]}</script>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = JSON.parse(document.getElementById('site-data').textContent);
+  var SITE = DATA.site;
+  var ARTS = DATA.articles;
+  var BY_ID = {};
+  ARTS.forEach(function (a) { BY_ID[a.id] = a; });
+  var INDEX = {};
+  ARTS.forEach(function (a, i) { INDEX[a.id] = i; });
+
+  var main = document.getElementById('main');
+  var qInput = document.getElementById('q');
+  var themeBtn = document.getElementById('theme-toggle');
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var toastEl = document.getElementById('toast');
+  var lbList = [];
+  var lbAt = 0;
+  var activeObserver = null;
+  var currentId = null;
+
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  var enc = function (s) { return encodeURIComponent(String(s)); };
+  var fmtDate = function (d) { return d ? d.replace(/-/g, '.') : ''; };
+  var fmtNum = function (n) { return Number(n).toLocaleString('zh-CN'); };
+  var md = function (d) { return d ? d.slice(5).replace('-', '.') : ''; };
+
+  function setNav(name) {
+    document.querySelectorAll('.nav a').forEach(function (a) {
+      if (a.getAttribute('data-nav') === name) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  function chip(text, mono) {
+    return '<span class="chip' + (mono ? ' chip-mono' : '') + '">' + esc(text) + '</span>';
+  }
+
+  function tagChips(a) {
+    var out = [];
+    a.collections.slice(0, 2).forEach(function (c) { out.push(chip(c)); });
+    if (a.images.length) out.push(chip('图 ' + a.images.length, true));
+    var kinds = { audio: 0, video: 0, external: 0 };
+    a.media.forEach(function (m) { if (kinds[m.kind] != null) kinds[m.kind]++; });
+    if (kinds.audio) out.push(chip('音 ' + kinds.audio, true));
+    if (kinds.video) out.push(chip('视 ' + kinds.video, true));
+    if (kinds.external) out.push(chip('外链视频', true));
+    return out.join('');
+  }
+
+  function entryHTML(a) {
+    return '<a class="entry" href="#/a/' + a.id + '">' +
+      '<time class="entry-date" datetime="' + a.date + '">' + esc(md(a.date)) + '</time>' +
+      '<div><h3 class="entry-title">' + esc(a.title) + '</h3>' +
+      '<p class="entry-excerpt">' + esc(a.excerpt || '（无正文摘要）') + '</p></div>' +
+      '<div class="entry-tags">' + tagChips(a) + '</div>' +
+      '</a>';
+  }
+
+  function groupByYear(list) {
+    var groups = [];
+    var map = {};
+    list.forEach(function (a) {
+      var y = a.date.slice(0, 4);
+      if (!map[y]) { map[y] = []; groups.push(y); }
+      map[y].push(a);
+    });
+    return groups.map(function (y) { return { year: y, items: map[y] }; });
+  }
+
+  function renderHome(year, collection) {
+    currentId = null;
+    setNav('home');
+    document.title = SITE.title;
+    var list = ARTS.slice();
+    if (year) list = list.filter(function (a) { return a.date.slice(0, 4) === year; });
+    if (collection) list = list.filter(function (a) { return a.collections.indexOf(collection) > -1; });
+    var groups = groupByYear(list);
+    var latest = ARTS[0];
+    var span = SITE.first_date.slice(0, 4) === SITE.last_date.slice(0, 4)
+      ? SITE.first_date.slice(0, 4)
+      : SITE.first_date.slice(0, 4) + ' — ' + SITE.last_date.slice(0, 4);
+
+    var filterHTML = '<a href="#/"' + (!year && !collection ? ' aria-current="true"' : '') + '>全部<span class="n">' + SITE.count + '</span></a>';
+    SITE.years.forEach(function (y) {
+      filterHTML += '<a href="#/y/' + y.year + '"' + (year === y.year && !collection ? ' aria-current="true"' : '') + '>' + y.year + '<span class="n">' + y.count + '</span></a>';
+    });
+
+    var timeline = groups.length ? groups.map(function (g) {
+      var rows = g.items.map(entryHTML).join('');
+      return '<section class="year-block"><div class="year-head"><h3 class="year-num">' + g.year + '</h3>' +
+        '<span class="year-count">' + g.items.length + ' 篇</span></div>' + rows + '</section>';
+    }).join('') : '<div class="empty"><h2>这里还没有文章</h2><p>换一个筛选条件，或回到全部时间线。</p></div>';
+
+    var curLabel = collection || (year ? year + ' 年' : '');
+
+    main.innerHTML =
+      '<section class="hero"><div class="hero-grid">' +
+        '<div>' +
+          '<p class="eyebrow">公众号文章存档 · WeChat Archive' + (SITE.demo ? ' · 示例数据' : '') + '</p>' +
+          '<h1 class="masthead">' + esc(SITE.account) + '<span class="masthead-suffix">文存</span></h1>' +
+          '<p class="lede">自 ' + fmtDate(SITE.first_date) + ' 至 ' + fmtDate(SITE.last_date) + ' 的 ' + fmtNum(SITE.count) + ' 篇存档。原文、图片与音视频已归档至本地，按时间向下翻阅，或用右上角检索。</p>' +
+          '<p class="hero-meta">共 <b>' + fmtNum(SITE.count) + '</b> 篇 <span class="fgap"></span> <b>' + span + '</b> <span class="fgap"></span> 图片 <b>' + fmtNum(SITE.images) + '</b> <span class="fgap"></span> 音视频 <b>' + fmtNum(SITE.media) + '</b></p>' +
+        '</div>' +
+        '<aside class="record" aria-label="档案概览">' +
+          '<div class="record-top"><span>档案概览</span><span class="record-dot" aria-hidden="true"></span></div>' +
+          '<dl>' +
+            '<div><dt>篇目</dt><dd>' + fmtNum(SITE.count) + '</dd></div>' +
+            '<div><dt>起止</dt><dd>' + esc(SITE.first_date.replace(/-/g, '.')) + ' — ' + esc(SITE.last_date.replace(/-/g, '.')) + '</dd></div>' +
+            '<div><dt>图片</dt><dd>' + fmtNum(SITE.images) + '</dd></div>' +
+            '<div><dt>音视频</dt><dd>' + fmtNum(SITE.media) + '</dd></div>' +
+          '</dl>' +
+          '<div class="record-foot">' +
+            '<a href="#/a/' + latest.id + '">最新一篇</a>' +
+            '<button class="random" type="button" id="random">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>' +
+              '随机翻阅</button>' +
+          '</div>' +
+        '</aside>' +
+      '</div></section>' +
+      '<section class="timeline">' +
+        '<div class="section-head"><h2>' + (curLabel ? esc(curLabel) : '篇目') + '</h2>' +
+          '<p class="count">' + list.length + ' 篇</p></div>' +
+        '<nav class="filters" aria-label="按年份筛选">' + filterHTML + '</nav>' +
+        timeline +
+      '</section>';
+
+    var rnd = document.getElementById('random');
+    if (rnd) rnd.addEventListener('click', function () {
+      var pick = ARTS[Math.floor(Math.random() * ARTS.length)];
+      location.hash = '#/a/' + pick.id;
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function tocHTML(a) {
+    if (!a.toc || a.toc.length < 2) return '';
+    var items = a.toc.map(function (t) {
+      return '<li class="lvl' + t.level + '"><a href="#" data-target="' + esc(t.id) + '">' + esc(t.name) + '</a></li>';
+    }).join('');
+    return '<aside class="toc" aria-label="目录"><div class="toc-inner"><p class="toc-title">目录</p><ol>' + items + '</ol></div></aside>';
+  }
+
+  function tocMobileHTML(a) {
+    if (!a.toc || a.toc.length < 2) return '';
+    var items = a.toc.map(function (t) {
+      return '<a href="#" class="lvl' + t.level + '" data-target="' + esc(t.id) + '">' + esc(t.name) + '</a>';
+    }).join('');
+    return '<details class="toc-mobile"><summary>目录 · ' + a.toc.length + ' 节</summary><div class="mlist">' + items + '</div></details>';
+  }
+
+  function mediaHTML(a) {
+    if (!a.media.length) return '';
+    var base = 'assets/' + a.id + '/';
+    var items = a.media.map(function (m) {
+      var src = base + m.file;
+      var name = m.file.split('/').pop();
+      if (m.kind === 'audio') {
+        return '<figure class="media-card"><figcaption>音频 · ' + esc(name) + '</figcaption><audio controls preload="metadata" src="' + esc(src) + '"></audio></figure>';
+      }
+      if (m.kind === 'video') {
+        var poster = m.cover ? ' poster="' + esc(base + m.cover) + '"' : '';
+        return '<figure class="media-card"><figcaption>视频 · ' + esc(name) + '</figcaption><video controls preload="metadata" playsinline' + poster + ' src="' + esc(src) + '"></video></figure>';
+      }
+      if (m.kind === 'external') {
+        var cover = m.cover ? '<img src="' + esc(base + m.cover) + '" alt="" loading="lazy">' : '';
+        return '<figure class="media-card media-ext">' + cover +
+          '<div><strong>外部视频引用</strong><p>视频号 / 腾讯视频内容无法随文章离线归档，仅保留原页面引用数据。</p>' +
+          '<a href="' + esc(src) + '" download>下载引用数据</a></div></figure>';
+      }
+      return '<p><a href="' + esc(src) + '">' + esc(m.label || name) + '</a></p>';
+    }).join('');
+    return '<section class="media-sec"><h2>多媒体</h2>' + items + '</section>';
+  }
+
+  function renderArticle(id) {
+    var a = BY_ID[id];
+    if (!a) { renderNotFound(); return; }
+    currentId = id;
+    setNav('home');
+    document.title = a.title + ' · ' + SITE.account;
+    var idx = INDEX[id];
+    var newer = idx > 0 ? ARTS[idx - 1] : null;
+    var older = idx < ARTS.length - 1 ? ARTS[idx + 1] : null;
+
+    var pager = '<nav class="pager" aria-label="文章导航">' +
+      (newer ? '<a class="prev" href="#/a/' + newer.id + '"><span class="plabel">较新一篇</span><div class="ptitle">' + esc(newer.title) + '</div></a>' : '<a class="prev" href="#/"><span class="plabel">档案目录</span><div class="ptitle">回到时间线</div></a>') +
+      (older ? '<a class="next" href="#/a/' + older.id + '"><span class="plabel">较早一篇</span><div class="ptitle">' + esc(older.title) + '</div></a>' : '<a class="next" href="#/"><span class="plabel">档案目录</span><div class="ptitle">回到时间线</div></a>') +
+      '</nav>';
+
+    var srcLine = a.url
+      ? '<a class="src-link" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">原文链接' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>'
+      : '';
+
+    main.innerHTML =
+      '<div class="read-progress" aria-hidden="true"><span id="progress"></span></div>' +
+      '<article class="article">' +
+        '<nav class="crumbs" aria-label="位置"><a href="#/">时间线</a><span class="sep">/</span>' +
+          '<a href="#/y/' + a.date.slice(0, 4) + '">' + a.date.slice(0, 4) + '</a><span class="sep">/</span>' +
+          '<span class="cur">' + esc(a.title) + '</span></nav>' +
+        '<header class="art-head">' +
+          '<div class="kicker"><time datetime="' + a.date + '">' + fmtDate(a.date) + '</time>' +
+            a.collections.map(function (c) { return '<span class="dou">·</span><a href="#/c/' + enc(c) + '">' + esc(c) + '</a>'; }).join('') +
+          '</div>' +
+          '<h1>' + esc(a.title) + '</h1>' +
+          '<div class="art-meta">' +
+            '<span>' + fmtNum(a.chars) + ' 字 · 约 ' + a.minutes + ' 分钟</span>' +
+            '<span class="archived">归档于 ' + esc(SITE.account) + '</span>' +
+            srcLine +
+            '<button class="ghost-btn" type="button" id="copy-link">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>' +
+              '复制链接</button>' +
+          '</div>' +
+        '</header>' +
+        tocMobileHTML(a) +
+        '<div class="art-grid">' +
+          '<div class="prose" id="prose">' + a.html + '</div>' +
+          tocHTML(a) +
+        '</div>' +
+        mediaHTML(a) +
+        '<footer class="art-foot">本文原载于公众号「' + esc(a.account || SITE.account) + '」，版权归原作者所有；存档仅供个人阅读。' +
+          (a.url ? ' 查看<a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">原文</a>。' : '') +
+        '</footer>' +
+        pager +
+        '<aside class="archive-card" aria-label="档案信息">' +
+          '<div class="arc-item"><dt>档案编号</dt><dd class="mono">' + esc(a.id) + '</dd></div>' +
+          '<div class="arc-item"><dt>公众号</dt><dd>' + esc(a.account || SITE.account) + '</dd></div>' +
+          '<div class="arc-item"><dt>原文</dt><dd>' + (a.url ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">mp.weixin.qq.com</a>' : '—') + '</dd></div>' +
+        '</aside>' +
+      '</article>';
+
+    bindArticle(a);
+  }
+
+  function bindArticle(a) {
+    var copyBtn = document.getElementById('copy-link');
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      var url = location.href;
+      var done = function () { toast('链接已复制'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, function () { toast('复制失败，请手动复制地址栏'); });
+      } else {
+        var t = document.createElement('textarea');
+        t.value = url; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); done(); } catch (e) { toast('复制失败，请手动复制地址栏'); }
+        document.body.removeChild(t);
+      }
+    });
+
+    var prose = document.getElementById('prose');
+    prose.querySelectorAll('img').forEach(function (img) {
+      img.setAttribute('loading', 'lazy');
+      img.setAttribute('decoding', 'async');
+    });
+    prose.addEventListener('click', function (e) {
+      var img = e.target.closest('img');
+      if (!img) return;
+      openLightbox(prose, img);
+    });
+
+    document.querySelectorAll('[data-target]').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        var id = el.getAttribute('data-target');
+        var target = document.getElementById(id) || prose.querySelector('[id="' + id.replace(/"/g, '\\"') + '"]');
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (history.replaceState) history.replaceState(null, '', '#/a/' + a.id + '/' + encodeURIComponent(id));
+        }
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      if (activeObserver) activeObserver.disconnect();
+      var links = {};
+      document.querySelectorAll('.toc a[data-target]').forEach(function (link) {
+        links[link.getAttribute('data-target')] = link;
+      });
+      activeObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var link = links[en.target.id];
+          if (!link) return;
+          document.querySelectorAll('.toc a.active').forEach(function (l) { l.classList.remove('active'); });
+          link.classList.add('active');
+        });
+      }, { rootMargin: '-96px 0px -68% 0px', threshold: 0 });
+      prose.querySelectorAll('h2[id],h3[id]').forEach(function (h) { activeObserver.observe(h); });
+    }
+
+    window.scrollTo(0, 0);
+    updateProgress();
+  }
+
+  function updateProgress() {
+    var bar = document.getElementById('progress');
+    if (!bar) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? window.scrollY / max : 0;
+    bar.style.width = Math.max(0, Math.min(1, p)) * 100 + '%';
+  }
+  window.addEventListener('scroll', function () {
+    if (currentId) requestAnimationFrame(updateProgress);
+  }, { passive: true });
+
+  function openLightbox(scope, img) {
+    lbList = Array.prototype.slice.call(scope.querySelectorAll('img')).filter(function (i) { return i.src; });
+    lbAt = lbList.indexOf(img);
+    if (lbAt < 0) lbAt = 0;
+    showLightbox();
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+  function showLightbox() {
+    var img = lbList[lbAt];
+    if (!img) return;
+    lbImg.src = img.src;
+    lbImg.alt = img.alt || '';
+    lbCount.textContent = (lbAt + 1) + ' / ' + lbList.length;
+    var navs = lb.querySelectorAll('.lb-nav');
+    navs.forEach(function (b) { b.style.display = lbList.length > 1 ? '' : 'none'; });
+  }
+  function closeLightbox() {
+    lb.hidden = true;
+    lbImg.src = '';
+    document.body.style.overflow = '';
+  }
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb) closeLightbox();
+  });
+  document.getElementById('lb-close').addEventListener('click', closeLightbox);
+  lb.querySelectorAll('.lb-nav').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var dir = btn.getAttribute('data-dir');
+      lbAt = (lbAt + (dir === 'next' ? 1 : -1) + lbList.length) % lbList.length;
+      showLightbox();
+    });
+  });
+
+  function renderSearch(query) {
+    currentId = null;
+    setNav('home');
+    var q = (query || '').trim();
+    document.title = (q ? '“' + q + '” 的检索' : '检索') + ' · ' + SITE.account;
+    var head = '<header class="page-head"><p class="eyebrow">检索 · Search</p><h1>' +
+      (q ? '“' + esc(q) + '”' : '检索') + '</h1><p class="sub">' +
+      (q ? '共找到 N 篇'.replace('N', '') : '输入关键词，检索标题与正文。') + '</p></header>';
+    if (!q) {
+      main.innerHTML = head.replace('<p class="sub">', '<p class="sub">') + '<div class="page-body"><div class="empty"><h2>从标题或一句话开始</h2><p>例如一个主题、一个项目名，或文中出现过的词。检索在本地完成，不需要联网。</p></div></div>';
+      window.scrollTo(0, 0);
+      return;
+    }
+    var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    var results = ARTS.map(function (a) {
+      var title = a.title.toLowerCase();
+      var hay = (a.title + ' ' + a.text).toLowerCase();
+      var score = 0;
+      for (var i = 0; i < terms.length; i++) {
+        var t = terms[i];
+        if (!t) continue;
+        var inTitle = title.indexOf(t) > -1;
+        var count = hay.split(t).length - 1;
+        if (!count) return null;
+        score += (inTitle ? 8 : 0) + Math.min(count, 12);
+      }
+      return { a: a, score: score };
+    }).filter(Boolean).sort(function (x, y) {
+      return y.score - x.score || y.a.date.localeCompare(x.a.date);
+    });
+
+    function mark(text) {
+      var out = esc(text);
+      terms.forEach(function (t) {
+        if (!t) return;
+        out = out.replace(new RegExp('(' + reEsc(esc(t)) + ')', 'gi'), '<mark>$1</mark>');
+      });
+      return out;
+    }
+    function snippet(a) {
+      var text = a.text || '';
+      var low = text.toLowerCase();
+      var at = -1;
+      terms.forEach(function (t) { var i = low.indexOf(t); if (i > -1 && (at < 0 || i < at)) at = i; });
+      var start = Math.max(0, (at > -1 ? at : 0) - 40);
+      var piece = text.slice(start, start + 150);
+      return (start > 0 ? '…' : '') + mark(piece) + '…';
+    }
+    var rows = results.map(function (r) {
+      var a = r.a;
+      return '<a class="res-item" href="#/a/' + a.id + '">' +
+        '<div class="rdate">' + fmtDate(a.date) + ' · ' + a.minutes + ' 分钟</div>' +
+        '<h3>' + mark(a.title) + '</h3><p>' + snippet(a) + '</p></a>';
+    }).join('');
+    var body = results.length
+      ? '<div class="page-body">' + rows + '</div>'
+      : '<div class="page-body"><div class="empty"><h2>没有找到相关文章</h2><p>换个更短的词，或只保留关键词中的一个。</p></div></div>';
+    main.innerHTML = '<header class="page-head"><p class="eyebrow">检索 · Search</p><h1>“' + esc(q) + '”</h1><p class="sub">找到 ' + results.length + ' 篇</p></header>' + body;
+    window.scrollTo(0, 0);
+  }
+
+  function renderCollections() {
+    currentId = null;
+    setNav('collections');
+    document.title = '合集 · ' + SITE.account;
+    var list = SITE.collections;
+    var body;
+    if (!list.length) {
+      body = '<div class="page-body"><div class="empty"><h2>还没有合集</h2><p>这个公众号的文章没有被归入合集；全部篇目都在时间线里。</p></div></div>';
+    } else {
+      var cards = list.map(function (c) {
+        return '<a class="coll-card" href="#/c/' + enc(c.name) + '"><span class="cname">' + esc(c.name) + '</span>' +
+          '<span class="cnum">' + c.count + ' 篇</span></a>';
+      }).join('');
+      body = '<div class="page-body"><div class="coll-index">' + cards + '</div></div>';
+    }
+    main.innerHTML = '<header class="page-head"><p class="eyebrow">合集 · Collections</p><h1>合集</h1>' +
+      '<p class="sub">按公众号内的合集归类浏览，共 ' + list.length + ' 个合集。</p></header>' + body;
+    window.scrollTo(0, 0);
+  }
+
+  function renderAbout() {
+    currentId = null;
+    setNav('about');
+    document.title = '关于 · ' + SITE.account;
+    var span = SITE.first_date.slice(0, 4) === SITE.last_date.slice(0, 4)
+      ? SITE.first_date.slice(0, 4)
+      : SITE.first_date.slice(0, 4) + ' — ' + SITE.last_date.slice(0, 4);
+    main.innerHTML =
+      '<header class="page-head"><p class="eyebrow">关于 · About</p><h1>关于这份存档</h1></header>' +
+      '<div class="page-body"><div class="about">' +
+        (SITE.demo ? '<p class="wechat-note" style="color:var(--accent)">当前为演示站点：下列文章与统计为示例内容，用于展示归档站点的版式与交互。</p>' : '') +
+        '<p>「' + esc(SITE.account) + '」的历史文章，被逐篇抓取、转换为 Markdown，并把正文里的图片与音视频一并取回本地，再重新排成这个可以离线阅读的站点。</p>' +
+        '<dl class="facts">' +
+          '<div class="fact"><dt>篇目</dt><dd>' + fmtNum(SITE.count) + '</dd></div>' +
+          '<div class="fact"><dt>时间跨度</dt><dd>' + esc(span) + '</dd></div>' +
+          '<div class="fact"><dt>图片</dt><dd>' + fmtNum(SITE.images) + '</dd></div>' +
+          '<div class="fact"><dt>音视频</dt><dd>' + fmtNum(SITE.media) + '</dd></div>' +
+          '<div class="fact"><dt>合集</dt><dd>' + SITE.collections.length + '</dd></div>' +
+          '<div class="fact"><dt>最近更新</dt><dd>' + esc(SITE.last_date) + '</dd></div>' +
+        '</dl>' +
+        '<h2>数据来源</h2>' +
+        '<p>文章通过微信读书的公众号订阅源与公众号文章页抓取，使用本地工具 wxarchive 完成归档；图片、音频与视频保存在本站的 <code>assets/</code> 目录下。抓取可能受平台限制，个别篇目可能缺失或为节选。</p>' +
+        '<h2>版权</h2>' +
+        '<p>所有文章、图片与音视频的版权归原作者及原公众号「' + esc(SITE.account) + '」所有。本站是个人阅读与备份用途的存档演示，不提供商业使用，也不代表原作者立场。若你是权利人并希望移除某篇内容，请通过原文链接与发布者联系，或通知本站维护者删除。</p>' +
+        '<h2>阅读提示</h2>' +
+        '<ul><li>按 <kbd>/</kbd> 可以直接检索标题与正文，检索在本地完成。</li>' +
+        '<li>文章内的图片可以点击放大，用方向键翻看。</li>' +
+        '<li>右上角可以切换夜间模式；偏好会保存在本机。</li></ul>' +
+      '</div></div>';
+    window.scrollTo(0, 0);
+  }
+
+  function renderNotFound() {
+    currentId = null;
+    document.title = '未找到 · ' + SITE.account;
+    main.innerHTML = '<div class="page-body"><div class="empty"><h2>这篇存档不存在</h2><p>链接可能已经变化，回到时间线重新找。</p><p><a href="#/">返回时间线</a></p></div></div>';
+  }
+
+  function route() {
+    var raw = location.hash.replace(/^#/, '');
+    var parts = raw.split('?');
+    var seg = parts[0].replace(/^\//, '').split('/').filter(Boolean);
+    if (seg[0] === 'search') {
+      var params = new URLSearchParams(parts[1] || '');
+      var q = params.get('q') || '';
+      if (qInput.value !== q) qInput.value = q;
+      renderSearch(q);
+      return;
+    }
+    if (qInput.value) qInput.value = '';
+    if (seg[0] === 'a') { renderArticle(decodeURIComponent(seg[1] || '')); return; }
+    if (seg[0] === 'y') { renderHome(seg[1], null); return; }
+    if (seg[0] === 'c') { renderHome(null, decodeURIComponent(seg[1] || '')); return; }
+    if (seg[0] === 'collections') { renderCollections(); return; }
+    if (seg[0] === 'about') { renderAbout(); return; }
+    renderHome(null, null);
+  }
+
+  var lastNav = null;
+  function nav() {
+    var key = location.hash || '#/';
+    if (key === lastNav) return;
+    lastNav = key;
+    route();
+  }
+  window.addEventListener('hashchange', nav);
+  window.addEventListener('popstate', nav);
+
+  qInput.addEventListener('input', function () {
+    var q = qInput.value.trim();
+    clearTimeout(qInput._t);
+    qInput._t = setTimeout(function () {
+      if (q) {
+        var target = '#/search?q=' + encodeURIComponent(q);
+        if (location.hash.indexOf('#/search') === 0) history.replaceState(null, '', target);
+        else location.hash = target;
+        if (location.hash.indexOf('#/search') === 0) renderSearch(q);
+        lastNav = location.hash;
+      } else if (location.hash.indexOf('#/search') === 0) {
+        history.replaceState(null, '', '#/');
+        lastNav = '#/';
+        renderHome(null, null);
+      }
+    }, 200);
+  });
+  document.getElementById('search-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = qInput.value.trim();
+    if (q) { location.hash = '#/search?q=' + encodeURIComponent(q); lastNav = location.hash; }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) {
+      e.preventDefault(); qInput.focus(); qInput.select();
+    }
+    if (e.key === 'Escape') {
+      if (!lb.hidden) closeLightbox();
+      else if (document.activeElement === qInput) qInput.blur();
+    }
+    if (!lb.hidden) {
+      if (e.key === 'ArrowRight' && lbList.length > 1) { lbAt = (lbAt + 1) % lbList.length; showLightbox(); }
+      if (e.key === 'ArrowLeft' && lbList.length > 1) { lbAt = (lbAt - 1 + lbList.length) % lbList.length; showLightbox(); }
+    }
+  });
+
+  function initTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem('wencun-theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  }
+  initTheme();
+  themeBtn.addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('wencun-theme', next); } catch (e) {}
+  });
+
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+  }
+
+  // footer
+  var footRight = document.getElementById('foot-right');
+  footRight.textContent = '共 ' + SITE.count + ' 篇 · 生成于 ' + SITE.generated;
+  var footLeft = document.getElementById('foot-left');
+  footLeft.innerHTML = (SITE.demo ? '示例站点，文章为演示内容 · ' : '') + '文章版权归原作者及原公众号所有 · 仅作个人阅读存档<br>' +
+    '<a href="#/">时间线</a><span class="fgap"></span><a href="#/collections">合集</a><span class="fgap"></span><a href="#/about">关于本站</a>';
+
+  nav();
+  if (!location.hash) history.replaceState(null, '', '#/');
+})();
+</script>
+</body>
+</html>

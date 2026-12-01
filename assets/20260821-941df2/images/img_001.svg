@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#F6F2E9"/>
+<g font-family="'PingFang SC','Songti SC',serif" fill="#1D1B16">
+  <text x="40" y="54" font-size="20" font-weight="600">一篇文章里的三种图片地址</text>
+  <text x="40" y="80" font-size="12" fill="#6B6558">归档时要分别处理，最后落到同一个本地目录</text>
+</g>
+<g font-family="'SF Mono',Menlo,monospace" font-size="12">
+  <rect x="40" y="110" width="230" height="46" rx="4" fill="#FBF8F1" stroke="#CFC6B2"/>
+  <text x="56" y="138" fill="#1D1B16">data-src="https://mmbiz..."</text>
+  <rect x="40" y="172" width="230" height="46" rx="4" fill="#FBF8F1" stroke="#CFC6B2"/>
+  <text x="56" y="200" fill="#1D1B16">src="https://mmbiz..."</text>
+  <rect x="40" y="234" width="230" height="46" rx="4" fill="#FBF8F1" stroke="#CFC6B2"/>
+  <text x="56" y="262" fill="#1D1B16">style="background-image:url(...)"</text>
+</g>
+<path d="M300 195h70" stroke="#9E3B2C" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M366 190l8 5-8 5" fill="none" stroke="#9E3B2C" stroke-width="1.5"/>
+<rect x="396" y="110" width="200" height="170" rx="6" fill="#FBF8F1" stroke="#CFC6B2"/>
+<g font-family="'SF Mono',Menlo,monospace" font-size="12" fill="#6B6558">
+  <text x="416" y="140">images/</text>
+  <text x="416" y="168" fill="#1D1B16">img_001.jpg</text>
+  <text x="416" y="192" fill="#1D1B16">img_002.png</text>
+  <text x="416" y="216" fill="#1D1B16">img_003.gif</text>
+</g>
+<g font-family="'PingFang SC',sans-serif" font-size="11" fill="#8E8778">
+  <text x="416" y="258">按 Content-Type 决定扩展名</text>
+</g>
+</svg>
