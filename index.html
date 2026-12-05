@@ -6,6 +6,14 @@
 <title>存档笔记 文存</title>
 <meta name="description" content="存档笔记 公众号文章存档：2024-04-02 至 2026-11-18，共 12 篇。">
 <meta name="color-scheme" content="light dark">
+<script>
+try {
+  var savedTheme = localStorage.getItem('wencun-theme');
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.setAttribute('data-theme',
+    (savedTheme ? savedTheme === 'dark' : prefersDark) ? 'dark' : 'light');
+} catch (e) {}
+</script>
 <style>
 :root{
   --paper:#F6F2E9;
@@ -382,6 +390,17 @@ main{min-height:62vh}
 .lightbox .lb-nav[data-dir="next"]{right:18px}
 .lightbox .lb-count{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-family:var(--font-mono);font-size:11px;color:rgba(246,242,233,.72)}
 .lightbox button:hover{border-color:rgba(255,255,255,.6)}
+.to-top{
+  position:fixed;right:24px;bottom:24px;z-index:60;width:42px;height:42px;
+  display:grid;place-items:center;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink-2);
+  box-shadow:var(--shadow);cursor:pointer;
+  opacity:0;visibility:hidden;transform:translateY(6px);
+  transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{color:var(--ink);border-color:var(--line-strong)}
+.to-top svg{width:17px;height:17px}
 .toast{
   position:fixed;left:50%;bottom:32px;transform:translate(-50%,10px);
   background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:5px;
@@ -433,10 +452,12 @@ main{min-height:62vh}
   *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
 }
 @media print{
-  .top,.foot,.read-progress,.pager,.media-sec,.archive-card,.crumbs,.ghost-btn{display:none}
+  .top,.foot,.read-progress,.pager,.media-sec,.archive-card,.crumbs,.ghost-btn,.toc,.toc-mobile,.to-top{display:none !important}
   body{background:#fff;color:#000}
   .art-head{border:0}
+  .art-grid{display:block}
   .prose{font-size:12pt;line-height:1.8}
+  .prose img{page-break-inside:avoid}
 }
 </style>
 </head>
@@ -482,6 +503,10 @@ main{min-height:62vh}
   </div>
 </footer>
 
+<button class="to-top" id="to-top" type="button" aria-label="回到顶部" title="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看图片">
   <button class="lb-close" id="lb-close" type="button" aria-label="关闭">
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -514,6 +539,7 @@ main{min-height:62vh}
   var qInput = document.getElementById('q');
   var themeBtn = document.getElementById('theme-toggle');
   var lb = document.getElementById('lightbox');
+  var toTop = document.getElementById('to-top');
   var lbImg = document.getElementById('lb-img');
   var lbCount = document.getElementById('lb-count');
   var toastEl = document.getElementById('toast');
@@ -810,11 +836,17 @@ main{min-height:62vh}
     if (active) active.classList.remove('active');
     link.classList.add('active');
   }
+  var toTopTick = false;
   window.addEventListener('scroll', function () {
-    if (!currentId) return;
+    if (toTopTick) return;
+    toTopTick = true;
     requestAnimationFrame(function () {
-      updateProgress();
-      updateTocActive();
+      toTopTick = false;
+      if (toTop) toTop.classList.toggle('show', window.scrollY > 900);
+      if (currentId) {
+        updateProgress();
+        updateTocActive();
+      }
     });
   }, { passive: true });
 
@@ -987,7 +1019,19 @@ main{min-height:62vh}
       return;
     }
     if (qInput.value) qInput.value = '';
-    if (seg[0] === 'a') { renderArticle(decodeURIComponent(seg[1] || '')); return; }
+    if (seg[0] === 'a') {
+      renderArticle(decodeURIComponent(seg[1] || ''));
+      if (seg[2]) {
+        var anchor = decodeURIComponent(seg[2]);
+        var jump = function () {
+          var el = document.getElementById(anchor);
+          if (el) el.scrollIntoView({ block: 'start' });
+        };
+        setTimeout(jump, 80);
+        setTimeout(jump, 420);
+      }
+      return;
+    }
     if (seg[0] === 'y') { renderHome(seg[1], null); return; }
     if (seg[0] === 'c') { renderHome(null, decodeURIComponent(seg[1] || '')); return; }
     if (seg[0] === 'collections') { renderCollections(); return; }
@@ -1005,7 +1049,11 @@ main{min-height:62vh}
   window.addEventListener('hashchange', nav);
   window.addEventListener('popstate', nav);
 
+  var composing = false;
+  qInput.addEventListener('compositionstart', function () { composing = true; });
+  qInput.addEventListener('compositionend', function () { composing = false; });
   qInput.addEventListener('input', function () {
+    if (composing) return;
     var q = qInput.value.trim();
     clearTimeout(qInput._t);
     qInput._t = setTimeout(function () {
@@ -1050,6 +1098,10 @@ main{min-height:62vh}
       if (e.key === 'ArrowRight' && lbList.length > 1) { lbAt = (lbAt + 1) % lbList.length; showLightbox(); }
       if (e.key === 'ArrowLeft' && lbList.length > 1) { lbAt = (lbAt - 1 + lbList.length) % lbList.length; showLightbox(); }
     }
+  });
+
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
   function initTheme() {
