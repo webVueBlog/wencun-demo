@@ -67,7 +67,7 @@ img{max-width:100%}
 .top{
   position:sticky;top:0;z-index:50;
   background:var(--paper);
-  background:color-mix(in srgb,var(--paper) 90%,transparent);
+  background:color-mix(in srgb,var(--paper) 94%,transparent);
   -webkit-backdrop-filter:blur(12px);
   backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);
@@ -106,6 +106,7 @@ img{max-width:100%}
   font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3);
   border:1px solid var(--line);border-radius:3px;padding:1px 5px;background:var(--paper);
 }
+.search input:focus ~ kbd,.search input:not(:placeholder-shown) ~ kbd{display:none}
 .icon-btn{
   width:36px;height:36px;display:grid;place-items:center;
   background:transparent;border:1px solid var(--line);border-radius:6px;
@@ -519,7 +520,6 @@ main{min-height:62vh}
   var lbList = [];
   var lbAt = 0;
   var lastFocus = null;
-  var activeObserver = null;
   var currentId = null;
 
   var esc = function (s) {
@@ -778,26 +778,9 @@ main{min-height:62vh}
       });
     });
 
-    if ('IntersectionObserver' in window) {
-      if (activeObserver) activeObserver.disconnect();
-      var links = {};
-      document.querySelectorAll('.toc a[data-target]').forEach(function (link) {
-        links[link.getAttribute('data-target')] = link;
-      });
-      activeObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (!en.isIntersecting) return;
-          var link = links[en.target.id];
-          if (!link) return;
-          document.querySelectorAll('.toc a.active').forEach(function (l) { l.classList.remove('active'); });
-          link.classList.add('active');
-        });
-      }, { rootMargin: '-96px 0px -68% 0px', threshold: 0 });
-      prose.querySelectorAll('h2[id],h3[id]').forEach(function (h) { activeObserver.observe(h); });
-    }
-
     window.scrollTo(0, 0);
     updateProgress();
+    updateTocActive();
   }
 
   function updateProgress() {
@@ -807,8 +790,32 @@ main{min-height:62vh}
     var p = max > 0 ? window.scrollY / max : 0;
     bar.style.width = Math.max(0, Math.min(1, p)) * 100 + '%';
   }
+  function updateTocActive() {
+    var prose = document.getElementById('prose');
+    if (!prose) return;
+    var heads = prose.querySelectorAll('h2[id],h3[id]');
+    if (!heads.length) return;
+    var current = heads[0];
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].getBoundingClientRect().top <= 116) current = heads[i];
+    }
+    var links = {};
+    document.querySelectorAll('.toc a[data-target]').forEach(function (l) {
+      links[l.getAttribute('data-target')] = l;
+    });
+    var link = links[current.id];
+    if (!link) return;
+    var active = document.querySelector('.toc a.active');
+    if (active === link) return;
+    if (active) active.classList.remove('active');
+    link.classList.add('active');
+  }
   window.addEventListener('scroll', function () {
-    if (currentId) requestAnimationFrame(updateProgress);
+    if (!currentId) return;
+    requestAnimationFrame(function () {
+      updateProgress();
+      updateTocActive();
+    });
   }, { passive: true });
 
   function openLightbox(scope, img) {
