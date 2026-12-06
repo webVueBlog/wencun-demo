@@ -534,6 +534,8 @@ main{min-height:62vh}
   ARTS.forEach(function (a) { BY_ID[a.id] = a; });
   var INDEX = {};
   ARTS.forEach(function (a, i) { INDEX[a.id] = i; });
+  var HAY = ARTS.map(function (a) { return (a.title + ' ' + a.text).toLowerCase(); });
+  var TITLE_LOW = ARTS.map(function (a) { return a.title.toLowerCase(); });
 
   var main = document.getElementById('main');
   var qInput = document.getElementById('q');
@@ -557,6 +559,7 @@ main{min-height:62vh}
   var fmtDate = function (d) { return d ? d.replace(/-/g, '.') : ''; };
   var fmtNum = function (n) { return Number(n).toLocaleString('zh-CN'); };
   var md = function (d) { return d ? d.slice(5).replace('-', '.') : ''; };
+  var dec = function (s) { try { return decodeURIComponent(s); } catch (e) { return s; } };
 
   function setNav(name) {
     document.querySelectorAll('.nav a').forEach(function (a) {
@@ -871,7 +874,7 @@ main{min-height:62vh}
   }
   function closeLightbox() {
     lb.hidden = true;
-    lbImg.src = '';
+    lbImg.removeAttribute('src');
     document.body.style.overflow = '';
     if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
   }
@@ -902,9 +905,9 @@ main{min-height:62vh}
     }
     var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
     function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
-    var results = ARTS.map(function (a) {
-      var title = a.title.toLowerCase();
-      var hay = (a.title + ' ' + a.text).toLowerCase();
+    var results = ARTS.map(function (a, idx) {
+      var title = TITLE_LOW[idx];
+      var hay = HAY[idx];
       var score = 0;
       for (var i = 0; i < terms.length; i++) {
         var t = terms[i];
@@ -1020,9 +1023,9 @@ main{min-height:62vh}
     }
     if (qInput.value) qInput.value = '';
     if (seg[0] === 'a') {
-      renderArticle(decodeURIComponent(seg[1] || ''));
+      renderArticle(dec(seg[1] || ''));
       if (seg[2]) {
-        var anchor = decodeURIComponent(seg[2]);
+        var anchor = dec(seg[2]);
         var jump = function () {
           var el = document.getElementById(anchor);
           if (el) el.scrollIntoView({ block: 'start' });
@@ -1033,7 +1036,7 @@ main{min-height:62vh}
       return;
     }
     if (seg[0] === 'y') { renderHome(seg[1], null); return; }
-    if (seg[0] === 'c') { renderHome(null, decodeURIComponent(seg[1] || '')); return; }
+    if (seg[0] === 'c') { renderHome(null, dec(seg[1] || '')); return; }
     if (seg[0] === 'collections') { renderCollections(); return; }
     if (seg[0] === 'about') { renderAbout(); return; }
     renderHome(null, null);
