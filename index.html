@@ -669,7 +669,7 @@ main{min-height:62vh}
   function tocHTML(a) {
     if (!a.toc || a.toc.length < 2) return '';
     var items = a.toc.map(function (t) {
-      return '<li class="lvl' + t.level + '"><a href="#" data-target="' + esc(t.id) + '">' + esc(t.name) + '</a></li>';
+      return '<li class="lvl' + t.level + '"><a href="#/a/' + a.id + '/' + encodeURIComponent(t.id) + '" data-target="' + esc(t.id) + '">' + esc(t.name) + '</a></li>';
     }).join('');
     return '<aside class="toc" aria-label="目录"><div class="toc-inner"><p class="toc-title">目录</p><ol>' + items + '</ol></div></aside>';
   }
@@ -677,7 +677,7 @@ main{min-height:62vh}
   function tocMobileHTML(a) {
     if (!a.toc || a.toc.length < 2) return '';
     var items = a.toc.map(function (t) {
-      return '<a href="#" class="lvl' + t.level + '" data-target="' + esc(t.id) + '">' + esc(t.name) + '</a>';
+      return '<a href="#/a/' + a.id + '/' + encodeURIComponent(t.id) + '" class="lvl' + t.level + '" data-target="' + esc(t.id) + '">' + esc(t.name) + '</a>';
     }).join('');
     return '<details class="toc-mobile"><summary>目录 · ' + a.toc.length + ' 节</summary><div class="mlist">' + items + '</div></details>';
   }
@@ -892,11 +892,11 @@ main{min-height:62vh}
     setNav('home');
     var q = (query || '').trim();
     document.title = (q ? '“' + q + '” 的检索' : '检索') + ' · ' + SITE.account;
-    var head = '<header class="page-head"><p class="eyebrow">检索 · Search</p><h1>' +
-      (q ? '“' + esc(q) + '”' : '检索') + '</h1><p class="sub">' +
-      (q ? '共找到 N 篇'.replace('N', '') : '输入关键词，检索标题与正文。') + '</p></header>';
     if (!q) {
-      main.innerHTML = head.replace('<p class="sub">', '<p class="sub">') + '<div class="page-body"><div class="empty"><h2>从标题或一句话开始</h2><p>例如一个主题、一个项目名，或文中出现过的词。检索在本地完成，不需要联网。</p></div></div>';
+      main.innerHTML = '<header class="page-head"><p class="eyebrow">检索 · Search</p><h1>检索</h1>' +
+        '<p class="sub">输入关键词，检索标题与正文。</p></header>' +
+        '<div class="page-body"><div class="empty"><h2>从标题或一句话开始</h2>' +
+        '<p>例如一个主题、一个项目名，或文中出现过的词。检索在本地完成，不需要联网。</p></div></div>';
       window.scrollTo(0, 0);
       return;
     }
