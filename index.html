@@ -560,6 +560,10 @@ main{min-height:62vh}
   var fmtNum = function (n) { return Number(n).toLocaleString('zh-CN'); };
   var md = function (d) { return d ? d.slice(5).replace('-', '.') : ''; };
   var dec = function (s) { try { return decodeURIComponent(s); } catch (e) { return s; } };
+  var safeHref = function (v) {
+    v = String(v == null ? '' : v).trim();
+    return /^https?:\/\//i.test(v) ? v : '';
+  };
 
   function setNav(name) {
     document.querySelectorAll('.nav a').forEach(function (a) {
@@ -724,8 +728,9 @@ main{min-height:62vh}
       (older ? '<a class="next" href="#/a/' + older.id + '"><span class="plabel">较早一篇</span><div class="ptitle">' + esc(older.title) + '</div></a>' : '<a class="next" href="#/"><span class="plabel">档案目录</span><div class="ptitle">回到时间线</div></a>') +
       '</nav>';
 
-    var srcLine = a.url
-      ? '<a class="src-link" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">原文链接' +
+    var srcUrl = safeHref(a.url);
+    var srcLine = srcUrl
+      ? '<a class="src-link" href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">原文链接' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>'
       : '';
 
@@ -756,13 +761,13 @@ main{min-height:62vh}
         '</div>' +
         mediaHTML(a) +
         '<footer class="art-foot">本文原载于公众号「' + esc(a.account || SITE.account) + '」，版权归原作者所有；存档仅供个人阅读。' +
-          (a.url ? ' 查看<a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">原文</a>。' : '') +
+          (srcUrl ? ' 查看<a href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">原文</a>。' : '') +
         '</footer>' +
         pager +
         '<aside class="archive-card" aria-label="档案信息">' +
           '<div class="arc-item"><dt>档案编号</dt><dd class="mono">' + esc(a.id) + '</dd></div>' +
           '<div class="arc-item"><dt>公众号</dt><dd>' + esc(a.account || SITE.account) + '</dd></div>' +
-          '<div class="arc-item"><dt>原文</dt><dd>' + (a.url ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">mp.weixin.qq.com</a>' : '—') + '</dd></div>' +
+          '<div class="arc-item"><dt>原文</dt><dd>' + (srcUrl ? '<a href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">mp.weixin.qq.com</a>' : '—') + '</dd></div>' +
         '</aside>' +
       '</article>';
 
